@@ -1,4 +1,4 @@
-from fastapi import APIRouter, UploadFile, File, Form
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 import shutil
 import os
 
@@ -31,6 +31,13 @@ async def analyze_resume(
     )
 
     result = generate_response(prompt)
+
+    # Handle Gemini errors
+    if "error" in result:
+        raise HTTPException(
+            status_code=503,
+            detail=result["error"]
+        )
 
     score = int(result.get("match_score", 0))
 
