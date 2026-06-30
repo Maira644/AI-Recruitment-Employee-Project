@@ -1,0 +1,36 @@
+We are looking for a Backend Python Developer to join our growing engineering team. The ideal candidate should have strong experience in building scalable backend applications, developing REST APIs, and working with modern Python frameworks.
+
+Responsibilities:
+- Design, develop, and maintain backend services using Python and FastAPI.
+- Build and maintain RESTful APIs for web applications.
+- Design and optimize PostgreSQL databases.
+- Integrate third-party APIs and AI services.
+- Collaborate with frontend developers using React or Next.js.
+- Write clean, reusable, and well-documented code.
+- Use Git for version control and collaborate through GitHub.
+- Deploy applications using Docker and cloud platforms such as AWS or Azure.
+- Debug, test, and optimize application performance.
+
+Required Skills:
+- Python
+- FastAPI
+- REST APIs
+- PostgreSQL
+- SQL
+- Git & GitHub
+- Docker
+- React or Next.js (basic understanding)
+- Object-Oriented Programming
+- Data Structures & Algorithms
+
+Preferred Qualifications:
+- Experience with Machine Learning or Artificial Intelligence.
+- Knowledge of LangChain, OpenAI API, or Google Gemini API.
+- Familiarity with Linux and cloud deployment.
+- Excellent communication and problem-solving skills.
+
+Experience:
+0–2 years (Fresh graduates with strong projects are encouraged to apply.)
+
+Education:
+Bachelor's degree in Computer Science, Software Engineering, or a related field.
