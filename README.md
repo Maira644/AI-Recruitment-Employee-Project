@@ -1,45 +1,84 @@
 # 🤖 AI Recruitment Employee
 
-An AI-powered recruitment assistant that analyzes resumes against a job description using Google Gemini AI and provides an intelligent hiring recommendation.
+An AI-powered Recruitment Assistant built with **Next.js**, **FastAPI**, and **Google Gemini AI** that automates the initial resume screening process.
+
+The system compares a candidate's resume with a given job description and generates intelligent recruitment insights including candidate evaluation, skill matching, interview questions, and hiring recommendations.
 
 ---
 
-## 📌 Project Overview
+# 📌 Project Overview
 
-This project helps recruiters quickly evaluate candidates by comparing a resume with a job description.
+Recruiters often spend significant time manually reviewing resumes against job descriptions. This project automates the first stage of recruitment by leveraging Google's Gemini Large Language Model (LLM).
 
-The system extracts resume content, analyzes it using Google's Gemini AI, and generates:
+The application accepts:
 
-- Candidate Profile
-- Match Score
-- Candidate Summary
-- Matching Skills
-- Missing Skills
-- Strengths
-- Weaknesses
-- Recommended Interview Questions
-- Final Hiring Recommendation
+- A Job Description
+- A Candidate Resume (PDF/DOCX)
+
+The backend extracts the resume content, constructs a structured AI prompt, and sends it to Gemini AI for analysis. The AI evaluates the candidate against the job requirements and returns structured hiring insights displayed in an interactive dashboard.
+
+This project demonstrates practical integration of Large Language Models (LLMs) into a real-world recruitment workflow.
 
 ---
 
-## ✨ Features
+# ✨ Features
 
-- Upload PDF/DOCX resumes
-- AI Resume Analysis
-- Match Score Calculation
-- Candidate Profile Extraction
-- Skills Comparison
-- Candidate Summary
-- Strengths & Weaknesses
+- Upload PDF and DOCX resumes
+- Paste any Job Description
+- Automatic Resume Parsing
+- AI-powered Candidate Evaluation
+- Candidate Match Score
+- Candidate Summary Generation
+- Matching Skills Detection
+- Missing Skills Identification
+- Strengths & Weaknesses Analysis
 - AI-generated Interview Questions
-- Final Recruitment Recommendation
-- Professional Dashboard UI
+- Intelligent Hiring Recommendation
+- Modern Responsive Dashboard
 
 ---
 
-## 🛠 Tech Stack
+# 🧠 AI Workflow
 
-### Frontend
+```text
+Recruiter Uploads Resume
+            │
+            ▼
+Resume Text Extraction
+            │
+            ▼
+Job Description Processing
+            │
+            ▼
+Prompt Engineering
+            │
+            ▼
+Google Gemini AI
+            │
+            ▼
+Structured JSON Response
+            │
+            ▼
+Interactive Recruitment Dashboard
+```
+
+The AI performs multiple recruitment-related tasks in a single request:
+
+- Resume understanding
+- Skill comparison
+- Candidate evaluation
+- Match scoring
+- Strength & weakness analysis
+- Interview question generation
+- Hiring recommendation
+
+This simulates the role of an AI-powered Recruitment Assistant that helps automate the initial screening process.
+
+---
+
+# 🛠 Tech Stack
+
+## Frontend
 
 - Next.js
 - TypeScript
@@ -47,32 +86,37 @@ The system extracts resume content, analyzes it using Google's Gemini AI, and ge
 - Axios
 - React Icons
 
-### Backend
+## Backend
 
 - FastAPI
 - Python
-- Google Gemini AI
-- PyPDF2
+- Google Gemini API
+- PyMuPDF
 - python-docx
 - Uvicorn
 
 ---
 
-## 📂 Project Structure
+# 📂 Project Structure
 
 ```
-AI-Recruitment-Employee
+AI-Recruitment-Employee-Project
 │
 ├── backend
 │   ├── app
-│   ├── routes
-│   ├── services
-│   ├── utils
-│   └── requirements.txt
+│   │   ├── routes
+│   │   ├── services
+│   │   ├── utils
+│   │   └── main.py
+│   │
+│   ├── uploads
+│   ├── requirements.txt
+│   └── .env
 │
 ├── frontend
 │   ├── app
 │   ├── components
+│   ├── public
 │   ├── services
 │   └── package.json
 │
@@ -81,9 +125,19 @@ AI-Recruitment-Employee
 
 ---
 
-## 🚀 How to Run
+# 🚀 Installation
 
-### Backend
+## Clone Repository
+
+```bash
+git clone https://github.com/Maira644/AI-Recruitment-Employee-Project.git
+
+cd AI-Recruitment-Employee-Project
+```
+
+---
+
+## Backend Setup
 
 ```bash
 cd backend
@@ -93,13 +147,23 @@ python -m venv venv
 venv\Scripts\activate
 
 pip install -r requirements.txt
+```
 
+Create a `.env` file inside the backend directory:
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+```
+
+Run the backend:
+
+```bash
 uvicorn app.main:app --reload
 ```
 
 ---
 
-### Frontend
+## Frontend Setup
 
 ```bash
 cd frontend
@@ -109,44 +173,65 @@ npm install
 npm run dev
 ```
 
+Open:
+
+```
+http://localhost:3000
+```
+
 ---
 
-## 📊 AI Output
+# 📡 API Endpoint
 
-The system provides:
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/api/v1/resume/analyze` | Analyze Resume |
+| GET | `/` | Health Check |
+| GET | `/test-gemini` | Test Gemini Integration |
+
+---
+
+# 📊 AI Output
+
+After analysis, the application generates:
 
 - Candidate Information
-- Match Percentage
+- Match Score
 - Candidate Summary
 - Matching Skills
 - Missing Skills
 - Strengths
 - Weaknesses
-- AI Interview Questions
-- Final Recommendation
+- AI-generated Interview Questions
+- Final Hiring Recommendation
 
 ---
 
-## 🔮 Future Improvements
+# 🔮 Future Improvements
 
-- Authentication
+- LangChain integration for modular AI workflows
+- Support for multiple AI providers (OpenAI, Gemini, Anthropic)
+- Resume Ranking System
+- Recruiter Authentication
 - Candidate History
-- Multiple Resume Comparison
-- Database Integration
+- PostgreSQL Integration
+- Email Notifications
+- Cloud Deployment
 - Analytics Dashboard
 
 ---
 
-## 👩‍💻 Author
+# 👩‍💻 Author
 
 **Maira Asghar**
 
 BS Software Engineering
 
-GitHub: https://github.com/Maira644
+GitHub:
+https://github.com/Maira644
 
 ---
 
-## 📄 License
+# 📄 License
 
-This project is developed for educational and portfolio purposes.
+This project was developed for educational, portfolio, and technical assessment purposes.
